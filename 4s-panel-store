@@ -1,0 +1,1269 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>FF Panel Store</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@400;600;700&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+<!-- ✅ LOADER -->
+<div id="loader">
+  <div class="loader-inner">
+    <img id="loader-logo" src="" alt="Logo"/>
+    <div class="loader-bar"><div class="loader-fill"></div></div>
+    <p class="loader-text">LOADING PANEL...</p>
+  </div>
+</div>
+
+<!-- ✅ LOGIN PAGE -->
+<div id="login-page" class="hidden">
+  <div class="login-bg"></div>
+  <div class="login-box">
+    <img id="login-logo" src="" alt="Logo" class="login-logo"/>
+    <h1 id="login-title" class="panel-title">FF PANEL STORE</h1>
+    <p id="login-subtitle" class="panel-sub">প্রিমিয়াম প্যানেলে স্বাগতম</p>
+    <div class="input-group">
+      <i class="fa fa-user"></i>
+      <input type="text" id="username" placeholder="Username"/>
+    </div>
+    <div class="input-group">
+      <i class="fa fa-lock"></i>
+      <input type="password" id="password" placeholder="Password"/>
+    </div>
+    <button class="btn-login" onclick="doLogin()"><i class="fa fa-sign-in-alt"></i> LOGIN</button>
+    <p class="login-hint">Default: admin / admin123</p>
+  </div>
+</div>
+
+<!-- ✅ MAIN DASHBOARD -->
+<div id="main-panel" class="hidden">
+
+  <!-- SIDEBAR -->
+  <div class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <img id="sidebar-logo-img" src="" alt="Logo"/>
+      <span id="sidebar-panel-name">FF PANEL</span>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="#" class="nav-link active" onclick="showSection('dashboard',this)"><i class="fa fa-home"></i> Dashboard</a>
+      <a href="#" class="nav-link" onclick="showSection('friends',this)"><i class="fa fa-users"></i> Friend List</a>
+      <a href="#" class="nav-link" onclick="showSection('store',this)"><i class="fa fa-store"></i> Store</a>
+      <a href="#" class="nav-link" onclick="showSection('topup',this)"><i class="fa fa-gem"></i> Top Up</a>
+      <a href="#" class="nav-link" onclick="showSection('orders',this)"><i class="fa fa-list-alt"></i> Orders</a>
+      <a href="#" class="nav-link" onclick="showSection('settings',this)"><i class="fa fa-cog"></i> Settings</a>
+    </nav>
+    <button class="btn-logout" onclick="doLogout()"><i class="fa fa-sign-out-alt"></i> Logout</button>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <div class="main-content">
+
+    <!-- TOP NAR -->
+    <div class="topbar">
+      <button class="menu-toggle" onclick="toggleSidebar()"><i class="fa fa-bars"></i></button>
+      <div class="topbar-title" id="topbar-section-title">Dashboard</div>
+      <div class="topbar-right">
+        <span class="diamond-count"><i class="fa fa-gem"></i> <span id="diamond-display">0</span></span>
+        <div class="user-avatar"><i class="fa fa-user-circle"></i> <span id="topbar-username">Admin</span></div>
+      </div>
+    </div>
+
+    <!-- ===== DASHBOARD SECTION ===== -->
+    <div id="section-dashboard" class="section active-section">
+      <div class="welcome-banner">
+        <h2>🔥 Welcome to <span id="banner-name">FF PANEL STORE</span></h2>
+        <p>তোমার প্রিমিয়াম ফ্রি ফায়ার প্যানেলে স্বাগতম!</p>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-card">
+          <i class="fa fa-users"></i>
+          <div>
+            <h3 id="stat-friends">0</h3>
+            <p>Friends</p>
+          </div>
+        </div>
+        <div class="stat-card">
+          <i class="fa fa-gem"></i>
+          <div>
+            <h3 id="stat-diamonds">0</h3>
+            <p>Diamonds</p>
+          </div>
+        </div>
+        <div class="stat-card">
+          <i class="fa fa-shopping-cart"></i>
+          <div>
+            <h3 id="stat-orders">0</h3>
+            <p>Orders</p>
+          </div>
+        </div>
+        <div class="stat-card">
+          <i class="fa fa-trophy"></i>
+          <div>
+            <h3 id="stat-rank">Bronze</h3>
+            <p>Rank</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- NOTICE BOX -->
+      <div class="notice-box">
+        <h3><i class="fa fa-bullhorn"></i> Notice Board</h3>
+        <p id="notice-text">প্যানেল সেটিংস থেকে নোটিশ কাস্টমাইজ করুন।</p>
+      </div>
+
+      <!-- QUICK ACTIONS -->
+      <div class="quick-actions">
+        <h3>Quick Actions</h3>
+        <div class="action-grid">
+          <button class="action-btn" onclick="showSection('store', null)"><i class="fa fa-store"></i> Store</button>
+          <button class="action-btn" onclick="showSection('topup', null)"><i class="fa fa-gem"></i> Top Up</button>
+          <button class="action-btn" onclick="showSection('friends', null)"><i class="fa fa-users"></i> Friends</button>
+          <button class="action-btn" onclick="showSection('orders', null)"><i class="fa fa-list"></i> Orders</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== FRIEND LIST SECTION ===== -->
+    <div id="section-friends" class="section">
+      <div class="section-header">
+        <h2><i class="fa fa-users"></i> Friend List</h2>
+        <button class="btn-add" onclick="openAddFriendModal()"><i class="fa fa-plus"></i> Add Friend</button>
+      </div>
+      <div class="search-bar">
+        <i class="fa fa-search"></i>
+        <input type="text" id="friend-search" placeholder="Search friends..." oninput="searchFriends()"/>
+      </div>
+      <div id="friend-list" class="friend-list"></div>
+    </div>
+
+    <!-- ===== STORE SECTION ===== -->
+    <div id="section-store" class="section">
+      <div class="section-header">
+        <h2><i class="fa fa-store"></i> Store</h2>
+        <button class="btn-add" onclick="openAddItemModal()"><i class="fa fa-plus"></i> Add Item</button>
+      </div>
+      <div class="store-filter">
+        <button class="filter-btn active" onclick="filterStore('all',this)">All</button>
+        <button class="filter-btn" onclick="filterStore('diamond',this)">💎 Diamonds</button>
+        <button class="filter-btn" onclick="filterStore('skin',this)">🎮 Skins</button>
+        <button class="filter-btn" onclick="filterStore('pass',this)">🎫 Pass</button>
+      </div>
+      <div id="store-grid" class="store-grid"></div>
+    </div>
+
+    <!-- ===== TOP UP SECTION ===== -->
+    <div id="section-topup" class="section">
+      <h2><i class="fa fa-gem"></i> Top Up Diamonds</h2>
+      <div class="topup-grid" id="topup-grid"></div>
+      <div class="topup-form">
+        <h3>Custom Top Up</h3>
+        <div class="input-group">
+          <i class="fa fa-id-card"></i>
+          <input type="text" id="topup-uid" placeholder="Your Free Fire UID"/>
+        </div>
+        <div class="input-group">
+          <i class="fa fa-gem"></i>
+          <input type="number" id="topup-amount" placeholder="Diamond Amount"/>
+        </div>
+        <button class="btn-login" onclick="submitTopup()"><i class="fa fa-paper-plane"></i> Submit Request</button>
+      </div>
+    </div>
+
+    <!-- ===== ORDERS SECTION ===== -->
+    <div id="section-orders" class="section">
+      <div class="section-header">
+        <h2><i class="fa fa-list-alt"></i> Orders</h2>
+        <button class="btn-add" onclick="clearOrders()"><i class="fa fa-trash"></i> Clear All</button>
+      </div>
+      <div id="orders-list" class="orders-list"></div>
+    </div>
+
+    <!-- ===== SETTINGS SECTION ===== -->
+    <div id="section-settings" class="section">
+      <h2><i class="fa fa-cog"></i> Panel Settings</h2>
+      <div class="settings-grid">
+
+        <!-- Panel Branding -->
+        <div class="settings-card">
+          <h3><i class="fa fa-paint-brush"></i> Panel Branding</h3>
+          <label>Panel Name</label>
+          <input type="text" id="set-panel-name" placeholder="FF PANEL STORE" oninput="livePreview()"/>
+          <label>Logo URL</label>
+          <input type="text" id="set-logo-url" placeholder="https://your-logo.png" oninput="livePreview()"/>
+          <div class="logo-preview">
+            <img id="logo-preview-img" src="" alt="Logo Preview"/>
+          </div>
+          <label>Upload Logo</label>
+          <input type="file" id="logo-upload" accept="image/*" onchange="uploadLogo()"/>
+          <label>Subtitle</label>
+          <input type="text" id="set-subtitle" placeholder="প্রিমিয়াম প্যানেলে স্বাগতম"/>
+          <button class="btn-save" onclick="saveSettings()"><i class="fa fa-save"></i> Save Branding</button>
+        </div>
+
+        <!-- Account Settings -->
+        <div class="settings-card">
+          <h3><i class="fa fa-user-cog"></i> Account Settings</h3>
+          <label>Display Username</label>
+          <input type="text" id="set-username" placeholder="Admin"/>
+          <label>Change Password</label>
+          <input type="password" id="set-password" placeholder="New Password"/>
+          <label>Diamond Balance</label>
+          <input type="number" id="set-diamonds" placeholder="0"/>
+          <label>Rank</label>
+          <select id="set-rank">
+            <option>Bronze</option>
+            <option>Silver</option>
+            <option>Gold</option>
+            <option>Platinum</option>
+            <option>Diamond</option>
+            <option>Heroic</option>
+            <option>Grandmaster</option>
+          </select>
+          <button class="btn-save" onclick="saveAccountSettings()"><i class="fa fa-save"></i> Save Account</button>
+        </div>
+
+        <!-- Notice Settings -->
+        <div class="settings-card">
+          <h3><i class="fa fa-bullhorn"></i> Notice Board</h3>
+          <label>Notice Text</label>
+          <textarea id="set-notice" rows="4" placeholder="আপনার নোটিশ লিখুন..."></textarea>
+          <button class="btn-save" onclick="saveNotice()"><i class="fa fa-save"></i> Save Notice</button>
+        </div>
+
+        <!-- Theme Settings -->
+        <div class="settings-card">
+          <h3><i class="fa fa-palette"></i> Theme Color</h3>
+          <label>Primary Color</label>
+          <input type="color" id="set-primary-color" value="#ff6600" onchange="applyThemeColor()"/>
+          <label>Secondary Color</label>
+          <input type="color" id="set-secondary-color" value="#ff9900" onchange="applyThemeColor()"/>
+          <label>Background Style</label>
+          <select id="set-bg" onchange="applyBg()">
+            <option value="dark">Dark (Default)</option>
+            <option value="darker">Ultra Dark</option>
+            <option value="galaxy">Galaxy</option>
+            <option value="fire">Fire</option>
+          </select>
+          <button class="btn-save" onclick="saveTheme()"><i class="fa fa-save"></i> Save Theme</button>
+        </div>
+
+      </div>
+    </div>
+    <!-- END SECTIONS -->
+
+  </div><!-- end main-content -->
+</div><!-- end main-panel -->
+
+<!-- ===== MODALS ===== -->
+
+<!-- Add Friend Modal -->
+<div id="modal-friend" class="modal hidden">
+  <div class="modal-box">
+    <h3><i class="fa fa-user-plus"></i> Add Friend</h3>
+    <input type="text" id="f-name" placeholder="Player Name"/>
+    <input type="text" id="f-uid" placeholder="UID"/>
+    <input type="text" id="f-level" placeholder="Level"/>
+    <select id="f-status">
+      <option value="online">🟢 Online</option>
+      <option value="offline">🔴 Offline</option>
+      <option value="ingame">🟡 In Game</option>
+    </select>
+    <input type="text" id="f-avatar" placeholder="Avatar URL (optional)"/>
+    <div class="modal-btns">
+      <button class="btn-save" onclick="addFriend()">Add</button>
+      <button class="btn-cancel" onclick="closeModal('modal-friend')">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- Add Store Item Modal -->
+<div id="modal-store" class="modal hidden">
+  <div class="modal-box">
+    <h3><i class="fa fa-plus-circle"></i> Add Store Item</h3>
+    <input type="text" id="s-name" placeholder="Item Name"/>
+    <input type="text" id="s-price" placeholder="Price (৳)"/>
+    <input type="text" id="s-diamonds" placeholder="Diamonds"/>
+    <select id="s-category">
+      <option value="diamond">💎 Diamond</option>
+      <option value="skin">🎮 Skin</option>
+      <option value="pass">🎫 Pass</option>
+    </select>
+    <input type="text" id="s-image" placeholder="Image URL (optional)"/>
+    <div class="modal-btns">
+      <button class="btn-save" onclick="addStoreItem()">Add Item</button>
+      <button class="btn-cancel" onclick="closeModal('modal-store')">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- Buy Modal -->
+<div id="modal-buy" class="modal hidden">
+  <div class="modal-box">
+    <h3><i class="fa fa-shopping-cart"></i> Purchase Item</h3>
+    <p id="buy-item-name" class="buy-name"></p>
+    <input type="text" id="buy-uid" placeholder="Your Free Fire UID"/>
+    <input type="text" id="buy-phone" placeholder="Your Phone Number"/>
+    <div class="modal-btns">
+      <button class="btn-save" onclick="confirmBuy()">Confirm Order</button>
+      <button class="btn-cancel" onclick="closeModal('modal-buy')">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- Toast Notification -->
+<div id="toast" class="toast hidden"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
+/* ======= ROOT VARIABLES ======= */
+:root {
+  --primary: #ff6600;
+  --secondary: #ff9900;
+  --bg: #0a0a0f;
+  --bg2: #12121a;
+  --bg3: #1a1a26;
+  --card: #16161f;
+  --border: #2a2a3a;
+  --text: #e0e0f0;
+  --text2: #9090aa;
+  --success: #00ff88;
+  --danger: #ff3355;
+  --sidebar-w: 250px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Rajdhani', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  overflow-x: hidden;
+}
+
+/* ======= LOADER ======= */
+#loader {
+  position: fixed; inset: 0;
+  background: var(--bg);
+  display: flex; align-items: center; justify-content: center;
+  z-index: 9999;
+}
+.loader-inner { text-align: center; }
+.loader-inner img { width: 100px; height: 100px; border-radius: 50%; margin-bottom: 20px;
+  animation: pulse 1.5s infinite; object-fit: cover; border: 3px solid var(--primary); }
+.loader-bar { width: 220px; height: 6px; background: var(--bg3); border-radius: 10px; overflow: hidden; margin: 10px auto; }
+.loader-fill { height: 100%; background: linear-gradient(90deg, var(--primary), var(--secondary));
+  width: 0; animation: loadbar 2s forwards; border-radius: 10px; }
+.loader-text { font-family: 'Orbitron', sans-serif; font-size: 12px; color: var(--primary); letter-spacing: 3px;
+  animation: blink 1s infinite; }
+
+@keyframes loadbar { to { width: 100%; } }
+@keyframes pulse { 0%,100%{box-shadow:0 0 20px var(--primary);} 50%{box-shadow:0 0 40px var(--secondary);} }
+@keyframes blink { 0%,100%{opacity:1;} 50%{opacity:0.4;} }
+@keyframes fadeIn { from{opacity:0;transform:translateY(20px);} to{opacity:1;transform:translateY(0);} }
+@keyframes slideIn { from{transform:translateX(-30px);opacity:0;} to{transform:translateX(0);opacity:1;} }
+
+/* ======= LOGIN ======= */
+#login-page {
+  position: fixed; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--bg);
+}
+.login-bg {
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse at top, #ff660022 0%, transparent 60%),
+              radial-gradient(ellipse at bottom, #ff990011 0%, transparent 60%);
+}
+.login-box {
+  position: relative; z-index: 1;
+  background: var(--card);
+  border: 1px solid var(--primary);
+  border-radius: 20px;
+  padding: 40px 35px;
+  width: 380px;
+  max-width: 95vw;
+  box-shadow: 0 0 60px #ff660033, 0 0 120px #ff660011;
+  animation: fadeIn 0.6s ease;
+  text-align: center;
+}
+.login-logo { width: 80px; height: 80px; border-radius: 50%; border: 2px solid var(--primary);
+  object-fit: cover; margin-bottom: 15px; }
+.panel-title { font-family: 'Orbitron', sans-serif; font-size: 22px;
+  background: linear-gradient(90deg, var(--primary), var(--secondary));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.panel-sub { color: var(--text2); font-size: 13px; margin: 5px 0 20px; }
+.input-group { display: flex; align-items: center; gap: 10px;
+  background: var(--bg2); border: 1px solid var(--border);
+  border-radius: 10px; padding: 12px 15px; margin-bottom: 12px; }
+.input-group i { color: var(--primary); min-width: 16px; }
+.input-group input, .input-group select { background: none; border: none; outline: none;
+  color: var(--text); font-family: 'Rajdhani', sans-serif; font-size: 15px; width: 100%; }
+.btn-login { width: 100%; padding: 13px; border-radius: 10px; border: none;
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  color: #fff; font-family: 'Orbitron', sans-serif; font-size: 14px;
+  cursor: pointer; letter-spacing: 2px; transition: 0.3s;
+  box-shadow: 0 4px 20px #ff660044; }
+.btn-login:hover { transform: translateY(-2px); box-shadow: 0 6px 30px #ff660066; }
+.login-hint { font-size: 11px; color: var(--text2); margin-top: 12px; }
+
+/* ======= LAYOUT ======= */
+#main-panel { display: flex; min-height: 100vh; }
+
+/* ======= SIDEBAR ======= */
+.sidebar {
+  width: var(--sidebar-w); min-height: 100vh;
+  background: var(--bg2);
+  border-right: 1px solid var(--border);
+  display: flex; flex-direction: column;
+  position: fixed; left: 0; top: 0; bottom: 0; z-index: 100;
+  transition: transform 0.3s ease;
+}
+.sidebar-logo {
+  display: flex; align-items: center; gap: 10px;
+  padding: 20px 15px;
+  border-bottom: 1px solid var(--border);
+}
+.sidebar-logo img { width: 42px; height: 42px; border-radius: 50%;
+  border: 2px solid var(--primary); object-fit: cover; }
+.sidebar-logo span { font-family: 'Orbitron', sans-serif; font-size: 12px;
+  color: var(--primary); font-weight: 700; }
+.sidebar-nav { flex: 1; padding: 15px 10px; }
+.nav-link {
+  display: flex; align-items: center; gap: 10px;
+  padding: 12px 15px; border-radius: 10px; margin-bottom: 5px;
+  color: var(--text2); text-decoration: none; font-size: 15px; font-weight: 600;
+  transition: 0.3s;
+}
+.nav-link i { width: 20px; color: var(--primary); }
+.nav-link:hover, .nav-link.active {
+  background: linear-gradient(135deg, #ff660022, #ff990011);
+  color: var(--primary);
+  border-left: 3px solid var(--primary);
+}
+.btn-logout {
+  margin: 15px; padding: 10px; border-radius: 10px; border: 1px solid var(--danger);
+  background: transparent; color: var(--danger); cursor: pointer; font-size: 14px;
+  font-family: 'Rajdhani', sans-serif; font-weight: 600; transition: 0.3s;
+}
+.btn-logout:hover { background: var(--danger); color: #fff; }
+
+/* ======= TOPBAR ======= */
+.main-content { margin-left: var(--sidebar-w); flex: 1; min-height: 100vh;
+  display: flex; flex-direction: column; }
+.topbar {
+  display: flex; align-items: center; gap: 15px;
+  background: var(--bg2); border-bottom: 1px solid var(--border);
+  padding: 15px 20px; position: sticky; top: 0; z-index: 50;
+}
+.menu-toggle { background: none; border: none; color: var(--primary);
+  font-size: 20px; cursor: pointer; display: none; }
+.topbar-title { font-family: 'Orbitron', sans-serif; font-size: 14px; color: var(--primary); flex: 1; }
+.topbar-right { display: flex; align-items: center; gap: 20px; }
+.diamond-count { background: var(--bg3); padding: 6px 14px; border-radius: 20px;
+  color: var(--secondary); font-weight: 700; font-size: 14px; border: 1px solid var(--secondary); }
+.diamond-count i { margin-right: 5px; }
+.user-avatar { color: var(--text); font-size: 14px; display: flex; align-items: center; gap: 7px; }
+.user-avatar i { font-size: 24px; color: var(--primary); }
+
+/* ======= SECTIONS ======= */
+.section { padding: 25px; display: none; animation: fadeIn 0.4s ease; }
+.active-section { display: block; }
+.section-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; }
+.section-header h2 { font-family: 'Orbitron', sans-serif; font-size: 18px; color: var(--primary); }
+
+/* ======= DASHBOARD ======= */
+.welcome-banner {
+  background: linear-gradient(135deg, #ff660022, #ff990011);
+  border: 1px solid var(--primary); border-radius: 15px;
+  padding: 25px; margin-bottom: 25px; position: relative; overflow: hidden;
+}
+.welcome-banner::before {
+  content: '🔥'; position: absolute; right: 20px; top: 10px; font-size: 60px; opacity: 0.2;
+}
+.welcome-banner h2 { font-family: 'Orbitron', sans-serif; font-size: 20px; margin-bottom: 5px; }
+.welcome-banner h2 span { color: var(--primary); }
+.welcome-banner p { color: var(--text2); font-size: 15px; }
+
+.stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 15px; margin-bottom: 25px; }
+.stat-card {
+  background: var(--card); border: 1px solid var(--border); border-radius: 15px;
+  padding: 20px; display: flex; align-items: center; gap: 15px;
+  transition: 0.3s; cursor: default;
+}
+.stat-card:hover { border-color: var(--primary); transform: translateY(-3px); box-shadow: 0 8px 25px #ff660022; }
+.stat-card i { font-size: 30px; color: var(--primary); }
+.stat-card h3 { font-family: 'Orbitron', sans-serif; font-size: 20px; }
+.stat-card p { color: var(--text2); font-size: 12px; }
+
+.notice-box {
+  background: var(--card); border: 1px solid var(--secondary); border-radius: 15px;
+  padding: 20px; margin-bottom: 25px;
+}
+.notice-box h3 { color: var(--secondary); margin-bottom: 10px; }
+.notice-box p { color: var(--text2); font-size: 15px; line-height: 1.6; }
+
+.quick-actions h3 { font-family: 'Orbitron', sans-serif; font-size: 14px; color: var(--text2); margin-bottom: 15px; }
+.action-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 12px; }
+.action-btn {
+  background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+  color: var(--text); padding: 15px; font-family: 'Rajdhani', sans-serif;
+  font-size: 14px; font-weight: 600; cursor: pointer; transition: 0.3s;
+  display: flex; align-items: center; gap: 8px; justify-content: center;
+}
+.action-btn i { color: var(--primary); }
+.action-btn:hover { border-color: var(--primary); background: #ff660011; color: var(--primary); transform: translateY(-2px); }
+
+/* ======= FRIEND LIST ======= */
+.search-bar {
+  display: flex; align-items: center; gap: 10px;
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 10px; padding: 12px 15px; margin-bottom: 20px;
+}
+.search-bar i { color: var(--primary); }
+.search-bar input { background: none; border: none; outline: none;
+  color: var(--text); font-family: 'Rajdhani', sans-serif; font-size: 15px; width: 100%; }
+
+.friend-list { display: flex; flex-direction: column; gap: 10px; }
+.friend-card {
+  background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+  padding: 15px 18px; display: flex; align-items: center; gap: 15px;
+  transition: 0.3s; animation: slideIn 0.3s ease;
+}
+.friend-card:hover { border-color: var(--primary); background: #ff660008; }
+.friend-avatar {
+  width: 48px; height: 48px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px; font-weight: 700; color: #fff; flex-shrink: 0;
+  overflow: hidden;
+}
+.friend-avatar img { width: 100%; height: 100%; object-fit: cover; }
+.friend-info { flex: 1; }
+.friend-name { font-weight: 700; font-size: 16px; }
+.friend-uid { color: var(--text2); font-size: 12px; }
+.friend-level { font-size: 12px; color: var(--secondary); }
+.friend-status { font-size: 11px; padding: 3px 10px; border-radius: 20px; font-weight: 600; }
+.status-online { background: #00ff8822; color: var(--success); border: 1px solid #00ff8844; }
+.status-offline { background: #ff335522; color: var(--danger); border: 1px solid #ff335544; }
+.status-ingame { background: #ffee0022; color: #ffee00; border: 1px solid #ffee0044; }
+.friend-actions { display: flex; gap: 8px; }
+.friend-actions button { background: none; border: 1px solid var(--border);
+  color: var(--text2); padding: 6px 10px; border-radius: 8px; cursor: pointer; transition: 0.3s; font-size: 13px; }
+.friend-actions button:hover { border-color: var(--danger); color: var(--danger); }
+.friend-actions .edit-btn:hover { border-color: var(--primary); color: var(--primary); }
+
+/* ======= STORE ======= */
+.store-filter { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 20px; }
+.filter-btn {
+  padding: 8px 18px; border-radius: 20px; border: 1px solid var(--border);
+  background: var(--card); color: var(--text2); cursor: pointer; font-size: 13px;
+  font-family: 'Rajdhani', sans-serif; font-weight: 600; transition: 0.3s;
+}
+.filter-btn.active, .filter-btn:hover { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+.store-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 15px; }
+.store-card {
+  background: var(--card); border: 1px solid var(--border); border-radius: 15px;
+  overflow: hidden; transition: 0.3s; animation: fadeIn 0.4s ease;
+}
+.store-card:hover { border-color: var(--primary); transform: translateY(-5px); box-shadow: 0 10px 30px #ff660022; }
+.store-card-img {
+  height: 130px; background: linear-gradient(135deg, #ff660033, #ff990022);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 50px; overflow: hidden;
+}
+.store-card-img img { width: 100%; height: 100%; object-fit: cover; }
+.store-card-body { padding: 15px; }
+.store-card-name { font-weight: 700; font-size: 15px; margin-bottom: 5px; }
+.store-card-diamonds { color: var(--secondary); font-size: 13px; margin-bottom: 5px; }
+.store-card-price { font-family: 'Orbitron', sans-serif; font-size: 16px; color: var(--primary); margin-bottom: 10px; }
+.btn-buy {
+  width: 100%; padding: 9px; border-radius: 8px; border: none;
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  color: #fff; font-family: 'Rajdhani', sans-serif; font-weight: 700;
+  font-size: 14px; cursor: pointer; transition: 0.3s;
+}
+.btn-buy:hover { opacity: 0.85; }
+.store-card-del {
+  display: block; text-align: center; color: var(--danger); font-size: 11px;
+  cursor: pointer; margin-top: 6px; background: none; border: none; width: 100%;
+}
+
+/* ======= TOP UP ======= */
+.topup-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; margin-bottom: 30px; }
+.topup-card {
+  background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+  padding: 20px; text-align: center; cursor: pointer; transition: 0.3s;
+}
+.topup-card:hover { border-color: var(--primary); transform: scale(1.03); box-shadow: 0 5px 20px #ff660033; }
+.topup-card .dia-icon { font-size: 30px; }
+.topup-card .dia-amount { font-family: 'Orbitron', sans-serif; font-size: 18px; color: var(--secondary); }
+.topup-card .dia-price { color: var(--primary); font-weight: 700; margin-top: 5px; }
+.topup-form { background: var(--card); border: 1px solid var(--border); border-radius: 15px; padding: 25px; max-width: 450px; }
+.topup-form h3 { font-family: 'Orbitron', sans-serif; font-size: 14px; color: var(--primary); margin-bottom: 15px; }
+
+/* ======= ORDERS ======= */
+.orders-list { display: flex; flex-direction: column; gap: 10px; }
+.order-card {
+  background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+  padding: 15px 20px; display: flex; align-items: center; justify-content: space-between;
+  animation: slideIn 0.3s ease;
+}
+.order-info .order-id { font-family: 'Orbitron', sans-serif; font-size: 12px; color: var(--text2); }
+.order-info .order-name { font-weight: 700; font-size: 15px; }
+.order-info .order-uid { color: var(--text2); font-size: 12px; }
+.order-status { padding: 5px 12px; border-radius: 20px; font-size: 12px; font-weight: 700; }
+.status-pending { background: #ffee0022; color: #ffee00; border: 1px solid #ffee0044; }
+.status-completed { background: #00ff8822; color: var(--success); border: 1px solid #00ff8844; }
+
+/* ======= SETTINGS ======= */
+.settings-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+.settings-card {
+  background: var(--card); border: 1px solid var(--border); border-radius: 15px;
+  padding: 25px; display: flex; flex-direction: column; gap: 10px;
+}
+.settings-card h3 { font-family: 'Orbitron', sans-serif; font-size: 13px; color: var(--primary); margin-bottom: 5px; }
+.settings-card label { color: var(--text2); font-size: 12px; font-weight: 600; }
+.settings-card input[type="text"],
+.settings-card input[type="number"],
+.settings-card input[type="password"],
+.settings-card select,
+.settings-card textarea {
+  background: var(--bg2); border: 1px solid var(--border); border-radius: 8px;
+  color: var(--text); padding: 10px 12px; font-family: 'Rajdhani', sans-serif;
+  font-size: 14px; outline: none; transition: 0.3s; width: 100%;
+}
+.settings-card input:focus, .settings-card select:focus, .settings-card textarea:focus { border-color: var(--primary); }
+.settings-card textarea { resize: vertical; }
+.settings-card input[type="color"] { height: 44px; padding: 2px; cursor: pointer; }
+.settings-card input[type="file"] { color: var(--text2); font-size: 12px; }
+.logo-preview { text-align: center; padding: 10px; }
+.logo-preview img { width: 70px; height: 70px; border-radius: 50%; border: 2px solid var(--primary);
+  object-fit: cover; display: none; }
+.btn-save {
+  padding: 11px; border-radius: 10px; border: none;
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  color: #fff; font-family: 'Orbitron', sans-serif; font-size: 12px;
+  cursor: pointer; letter-spacing: 1px; transition: 0.3s; margin-top: 5px;
+}
+.btn-save:hover { opacity: 0.85; transform: translateY(-1px); }
+
+/* ======= BUTTONS ======= */
+.btn-add {
+  padding: 10px 18px; border-radius: 10px; border: 1px solid var(--primary);
+  background: #ff660022; color: var(--primary); cursor: pointer;
+  font-family: 'Rajdhani', sans-serif; font-weight: 700; font-size: 14px; transition: 0.3s;
+}
+.btn-add:hover { background: var(--primary); color: #fff; }
+.btn-cancel {
+  padding: 11px; border-radius: 10px; border: 1px solid var(--border);
+  background: transparent; color: var(--text2); cursor: pointer;
+  font-family: 'Rajdhani', sans-serif; font-size: 14px; transition: 0.3s;
+}
+.btn-cancel:hover { border-color: var(--danger); color: var(--danger); }
+
+/* ======= MODAL ======= */
+.modal {
+  position: fixed; inset: 0; background: #00000099; backdrop-filter: blur(5px);
+  display: flex; align-items: center; justify-content: center; z-index: 1000;
+}
+.modal-box {
+  background: var(--bg2); border: 1px solid var(--primary);
+  border-radius: 18px; padding: 30px; width: 380px; max-width: 95vw;
+  display: flex; flex-direction: column; gap: 12px;
+  box-shadow: 0 0 40px #ff660033; animation: fadeIn 0.3s ease;
+}
+.modal-box h3 { font-family: 'Orbitron', sans-serif; font-size: 15px; color: var(--primary); }
+.modal-box input, .modal-box select {
+  background: var(--bg); border: 1px solid var(--border); border-radius: 8px;
+  color: var(--text); padding: 10px 12px; font-family: 'Rajdhani', sans-serif;
+  font-size: 14px; outline: none; transition: 0.3s;
+}
+.modal-box input:focus, .modal-box select:focus { border-color: var(--primary); }
+.modal-btns { display: flex; gap: 10px; }
+.modal-btns .btn-save, .modal-btns .btn-cancel { flex: 1; }
+.buy-name { font-weight: 700; font-size: 16px; color: var(--secondary); text-align: center;
+  padding: 10px; background: var(--bg); border-radius: 8px; }
+
+/* ======= TOAST ======= */
+.toast {
+  position: fixed; bottom: 30px; right: 30px;
+  background: var(--card); border: 1px solid var(--primary);
+  border-radius: 10px; padding: 14px 22px;
+  font-weight: 600; font-size: 14px; color: var(--text);
+  box-shadow: 0 5px 20px #ff660044; z-index: 9999;
+  animation: fadeIn 0.3s ease;
+}
+
+/* ======= UTILITY ======= */
+.hidden { display: none !important; }
+
+/* ======= RESPONSIVE ======= */
+@media (max-width: 768px) {
+  .sidebar { transform: translateX(-100%); }
+  .sidebar.open { transform: translateX(0); }
+  .main-content { margin-left: 0; }
+  .menu-toggle { display: block; }
+  .stats-grid { grid-template-columns: repeat(2, 1fr); }
+  .topbar-right .diamond-count { display: none; }
+}
+
+/* ======= CUSTOM SCROLLBAR ======= */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--primary); border-radius: 3px; }
+
+/* ======= BG THEMES ======= */
+body.bg-galaxy { background: radial-gradient(ellipse at center, #0d0d2b, #000010); }
+body.bg-fire { background: radial-gradient(ellipse at top, #2b0a00, #0a0000); }
+body.bg-darker { background: #050508; }
+// ============================================
+// FF PANEL STORE - APP.JS
+// ============================================
+
+// ---- STATE ----
+let state = {
+  loggedIn: false,
+  username: "Admin",
+  password: "admin123",
+  diamonds: 1500,
+  rank: "Gold",
+  panelName: "FF PANEL STORE",
+  subtitle: "প্রিমিয়াম প্যানেলে স্বাগতম",
+  logoURL: "https://i.imgur.com/9KFzMpA.png",
+  notice: "প্যানেল সেটিংস থেকে নোটিশ কাস্টমাইজ করুন।",
+  primaryColor: "#ff6600",
+  secondaryColor: "#ff9900",
+  friends: [
+    { id: 1, name: "RaFiQ Gaming", uid: "5841209341", level: "78", status: "online", avatar: "" },
+    { id: 2, name: "DRAGON FF", uid: "7823410921", level: "65", status: "ingame", avatar: "" },
+    { id: 3, name: "KILLER X", uid: "1023948721", level: "90", status: "offline", avatar: "" },
+  ],
+  storeItems: [
+    { id: 1, name: "100 Diamonds", price: "৳79", diamonds: "100", category: "diamond", image: "" },
+    { id: 2, name: "310 Diamonds", price: "৳229", diamonds: "310", category: "diamond", image: "" },
+    { id: 3, name: "520 Diamonds", price: "৳369", diamonds: "520", category: "diamond", image: "" },
+    { id: 4, name: "1060 Diamonds", price: "৳749", diamonds: "1060", category: "diamond", image: "" },
+    { id: 5, name: "Elite Pass", price: "৳499", diamonds: "0", category: "pass", image: "" },
+    { id: 6, name: "Dragon Skin", price: "৳999", diamonds: "0", category: "skin", image: "" },
+  ],
+  orders: [],
+  topupPackages: [
+    { diamonds: 100, price: "৳79" },
+    { diamonds: 310, price: "৳229" },
+    { diamonds: 520, price: "৳369" },
+    { diamonds: 1060, price: "৳749" },
+    { diamonds: 2180, price: "৳1499" },
+    { diamonds: 5600, price: "৳3799" },
+  ],
+  currentBuyItem: null,
+};
+
+// ---- LOAD STATE FROM LOCALSTORAGE ----
+function loadState() {
+  const saved = localStorage.getItem("ffPanelState");
+  if (saved) {
+    try {
+      const parsed = JSON.parse(saved);
+      state = { ...state, ...parsed };
+    } catch(e) {}
+  }
+}
+
+function saveState() {
+  localStorage.setItem("ffPanelState", JSON.stringify(state));
+}
+
+// ---- LOADER ----
+window.addEventListener("load", () => {
+  loadState();
+  applyLogo();
+  setTimeout(() => {
+    document.getElementById("loader").classList.add("hidden");
+    document.getElementById("login-page").classList.remove("hidden");
+    updateLoginUI();
+  }, 2500);
+});
+
+function updateLoginUI() {
+  const logo = state.logoURL;
+  setImgSrc("login-logo", logo);
+  setImgSrc("loader-logo", logo);
+  document.getElementById("login-title").textContent = state.panelName;
+  document.getElementById("login-subtitle").textContent = state.subtitle;
+}
+
+function applyLogo() {
+  const logo = state.logoURL;
+  setImgSrc("login-logo", logo);
+  setImgSrc("loader-logo", logo);
+  setImgSrc("sidebar-logo-img", logo);
+  document.getElementById("sidebar-panel-name").textContent = state.panelName;
+  document.getElementById("banner-name").textContent = state.panelName;
+
+  // Apply colors
+  document.documentElement.style.setProperty("--primary", state.primaryColor);
+  document.documentElement.style.setProperty("--secondary", state.secondaryColor);
+}
+
+function setImgSrc(id, src) {
+  const el = document.getElementById(id);
+  if (el && src) { el.src = src; el.style.display = "block"; }
+  else if (el) { el.src = ""; }
+}
+
+// ---- LOGIN ----
+function doLogin() {
+  const user = document.getElementById("username").value.trim();
+  const pass = document.getElementById("password").value;
+  if (user === state.username && pass === state.password) {
+    state.loggedIn = true;
+    document.getElementById("login-page").classList.add("hidden");
+    document.getElementById("main-panel").classList.remove("hidden");
+    initPanel();
+    showToast("✅ Login Successful! Welcome " + state.username);
+  } else {
+    showToast("❌ Invalid username or password!", true);
+  }
+}
+
+function doLogout() {
+  if (confirm("Are you sure you want to logout?")) {
+    state.loggedIn = false;
+    document.getElementById("main-panel").classList.add("hidden");
+    document.getElementById("login-page").classList.remove("hidden");
+    document.getElementById("username").value = "";
+    document.getElementById("password").value = "";
+  }
+}
+
+// Allow Enter key on login
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Enter" && !document.getElementById("login-page").classList.contains("hidden")) {
+    doLogin();
+  }
+});
+
+// ---- INIT PANEL ----
+function initPanel() {
+  applyLogo();
+  updateStats();
+  renderFriends();
+  renderStore();
+  renderTopup();
+  renderOrders();
+  loadSettingsForm();
+
+  document.getElementById("topbar-username").textContent = state.username;
+  document.getElementById("diamond-display").textContent = state.diamonds;
+  document.getElementById("notice-text").textContent = state.notice;
+  document.getElementById("stat-rank").textContent = state.rank;
+}
+
+// ---- STATS ----
+function updateStats() {
+  document.getElementById("stat-friends").textContent = state.friends.length;
+  document.getElementById("stat-diamonds").textContent = state.diamonds;
+  document.getElementById("stat-orders").textContent = state.orders.length;
+  document.getElementById("stat-rank").textContent = state.rank;
+  document.getElementById("diamond-display").textContent = state.diamonds;
+}
+
+// ---- SECTION NAV ----
+function showSection(name, link) {
+  document.querySelectorAll(".section").forEach(s => {
+    s.classList.remove("active-section");
+    s.style.display = "none";
+  });
+  const target = document.getElementById("section-" + name);
+  if (target) { target.style.display = "block"; target.classList.add("active-section"); }
+
+  document.querySelectorAll(".nav-link").forEach(l => l.classList.remove("active"));
+  if (link) link.classList.add("active");
+
+  const titles = { dashboard:"Dashboard", friends:"Friend List", store:"Store",
+    topup:"Top Up", orders:"Orders", settings:"Settings" };
+  document.getElementById("topbar-section-title").textContent = titles[name] || name;
+
+  if (window.innerWidth <= 768) {
+    document.getElementById("sidebar").classList.remove("open");
+  }
+}
+
+function toggleSidebar() {
+  document.getElementById("sidebar").classList.toggle("open");
+}
+
+// ---- FRIENDS ----
+function renderFriends(filter = "") {
+  const list = document.getElementById("friend-list");
+  const filtered = state.friends.filter(f =>
+    f.name.toLowerCase().includes(filter.toLowerCase()) ||
+    f.uid.includes(filter)
+  );
+  if (filtered.length === 0) {
+    list.innerHTML = `<div style="text-align:center;color:var(--text2);padding:40px;">
+      <i class="fa fa-users" style="font-size:40px;opacity:0.3;display:block;margin-bottom:10px;"></i>
+      No friends found</div>`;
+    return;
+  }
+  list.innerHTML = filtered.map(f => `
+    <div class="friend-card" id="fc-${f.id}">
+      <div class="friend-avatar">
+        ${f.avatar ? `<img src="${f.avatar}" alt="${f.name}"/>` : f.name.charAt(0).toUpperCase()}
+      </div>
+      <div class="friend-info">
+        <div class="friend-name">${f.name}</div>
+        <div class="friend-uid">UID: ${f.uid}</div>
+        <div class="friend-level">⚡ Level ${f.level}</div>
+      </div>
+      <span class="friend-status status-${f.status}">
+        ${f.status === "online" ? "🟢 Online" : f.status === "ingame" ? "🟡 In Game" : "🔴 Offline"}
+      </span>
+      <div class="friend-actions">
+        <button class="edit-btn" onclick="editFriend(${f.id})"><i class="fa fa-edit"></i></button>
+        <button onclick="deleteFriend(${f.id})"><i class="fa fa-trash"></i></button>
+      </div>
+    </div>
+  `).join("");
+}
+
+function searchFriends() {
+  renderFriends(document.getElementById("friend-search").value);
+}
+
+function openAddFriendModal() {
+  document.getElementById("f-name").value = "";
+  document.getElementById("f-uid").value = "";
+  document.getElementById("f-level").value = "";
+  document.getElementById("f-avatar").value = "";
+  document.getElementById("f-status").value = "online";
+  document.getElementById("modal-friend").classList.remove("hidden");
+}
+
+function addFriend() {
+  const name = document.getElementById("f-name").value.trim();
+  const uid = document.getElementById("f-uid").value.trim();
+  const level = document.getElementById("f-level").value.trim();
+  const status = document.getElementById("f-status").value;
+  const avatar = document.getElementById("f-avatar").value.trim();
+  if (!name || !uid) { showToast("❌ Name and UID required!", true); return; }
+  const id = Date.now();
+  state.friends.push({ id, name, uid, level: level||"1", status, avatar });
+  saveState();
+  renderFriends();
+  updateStats();
+  closeModal("modal-friend");
+  showToast("✅ Friend added: " + name);
+}
+
+function deleteFriend(id) {
+  if (confirm("Remove this friend?")) {
+    state.friends = state.friends.filter(f => f.id !== id);
+    saveState();
+    renderFriends();
+    updateStats();
+    showToast("🗑️ Friend removed!");
+  }
+}
+
+function editFriend(id) {
+  const f = state.friends.find(x => x.id === id);
+  if (!f) return;
+  document.getElementById("f-name").value = f.name;
+  document.getElementById("f-uid").value = f.uid;
+  document.getElementById("f-level").value = f.level;
+  document.getElementById("f-status").value = f.status;
+  document.getElementById("f-avatar").value = f.avatar || "";
+  document.getElementById("modal-friend").classList.remove("hidden");
+  // Override add to edit
+  document.querySelector("#modal-friend .btn-save").onclick = () => {
+    f.name = document.getElementById("f-name").value.trim();
+    f.uid = document.getElementById("f-uid").value.trim();
+    f.level = document.getElementById("f-level").value.trim();
+    f.status = document.getElementById("f-status").value;
+    f.avatar = document.getElementById("f-avatar").value.trim();
+    saveState();
+    renderFriends();
+    closeModal("modal-friend");
+    showToast("✅ Friend updated!");
+    document.querySelector("#modal-friend .btn-save").onclick = addFriend;
+  };
+}
+
+// ---- STORE ----
+let currentFilter = "all";
+function renderStore(filter = currentFilter) {
+  currentFilter = filter;
+  const grid = document.getElementById("store-grid");
+  const items = filter === "all" ? state.storeItems : state.storeItems.filter(i => i.category === filter);
+  if (items.length === 0) {
+    grid.innerHTML = `<div style="text-align:center;color:var(--text2);padding:50px;grid-column:1/-1;">
+      <i class="fa fa-store" style="font-size:40px;opacity:0.3;display:block;margin-bottom:10px;"></i>
+      No items in this category</div>`;
+    return;
+  }
+  const emojis = { diamond:"💎", skin:"🎮", pass:"🎫" };
+  grid.innerHTML = items.map(item => `
+    <div class="store-card">
+      <div class="store-card-img">
+        ${item.image ? `<img src="${item.image}" alt="${item.name}"/>` : emojis[item.category] || "🔥"}
+      </div>
+      <div class="store-card-body">
+        <div class="store-card-name">${item.name}</div>
+        ${item.diamonds > 0 ? `<div class="store-card-diamonds">💎 ${item.diamonds} Diamonds</div>` : ""}
+        <div class="store-card-price">${item.price}</div>
+        <button class="btn-buy" onclick="openBuyModal(${item.id})"><i class="fa fa-shopping-cart"></i> Buy Now</button>
+        <button class="store-card-del" onclick="deleteStoreItem(${item.id})"><i class="fa fa-trash"></i> Remove</button>
+      </div>
+    </div>
+  `).join("");
+}
+
+function filterStore(cat, btn) {
+  document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+  if (btn) btn.classList.add("active");
+  renderStore(cat);
+}
+
+function openAddItemModal() {
+  document.getElementById("s-name").value = "";
+  document.getElementById("s-price").value = "";
+  document.getElementById("s-diamonds").value = "";
+  document.getElementById("s-image").value = "";
+  document.getElementById("s-category").value = "diamond";
+  document.getElementById("modal-store").classList.remove("hidden");
+}
+
+function addStoreItem() {
+  const name = document.getElementById("s-name").value.trim();
+  const price = document.getElementById("s-price").value.trim();
+  const diamonds = document.getElementById("s-diamonds").value.trim();
+  const category = document.getElementById("s-category").value;
+  const image = document.getElementById("s-image").value.trim();
+  if (!name || !price) { showToast("❌ Name and price required!", true); return; }
+  state.storeItems.push({ id: Date.now(), name, price, diamonds: diamonds||"0", category, image });
+  saveState();
+  renderStore();
+  closeModal("modal-store");
+  showToast("✅ Item added: " + name);
+}
+
+function deleteStoreItem(id) {
+  if (confirm("Remove this item from store?")) {
+    state.storeItems = state.storeItems.filter(i => i.id !== id);
+    saveState();
+    renderStore();
+    showToast("🗑️ Item removed!");
+  }
+}
+
+// ---- BUY ----
+function openBuyModal(id) {
+  const item = state.storeItems.find(i => i.id === id);
+  if (!item) return;
+  state.currentBuyItem = item;
+  document.getElementById("buy-item-name").textContent = `${item.name} — ${item.price}`;
+  document.getElementById("buy-uid").value = "";
+  document.getElementById("buy-phone").value = "";
+  document.getElementById("modal-buy").classList.remove("hidden");
+}
+
+function confirmBuy() {
+  const uid = document.getElementById("buy-uid").value.trim();
+  const phone = document.getElementById("buy-phone").value.trim();
+  if (!uid || !phone) { showToast("❌ UID and Phone required!", true); return; }
+  const item = state.currentBuyItem;
+  const order = {
+    id: "ORD-" + Math.random().toString(36).substr(2,6).toUpperCase(),
+    name: item.name,
+    price: item.price,
+    uid, phone,
+    status: "pending",
+    time: new Date().toLocaleString("bn-BD")
+  };
+  state.orders.unshift(order);
+  saveState();
+  renderOrders();
+  updateStats();
+  closeModal("modal-buy");
+  showToast("🛒 Order placed! ID: " + order.id);
+}
+
+// ---- TOP UP ----
+function renderTopup() {
+  const grid = document.getElementById("topup-grid");
+  grid.innerHTML = state.topupPackages.map(p => `
+    <div class="topup-card" onclick="selectTopup(${p.diamonds}, '${p.price}')">
+      <div class="dia-icon">💎</div>
+      <div class="dia-amount">${p.diamonds}</div>
+      <div class="dia-price">${p.price}</div>
+    </div>
+  `).join("");
+}
+
+function selectTopup(diamonds, price) {
+  document.getElementById("topup-amount").value = diamonds;
+  showToast(`💎 Selected: ${diamonds} Diamonds — ${price}`);
+}
+
+function submitTopup() {
+  const uid = document.getElementById("topup-uid").value.trim();
+  const amount = document.getElementById("topup-amount").value.trim();
+  if (!uid || !amount) { showToast("❌ UID and Amount required!", true); return; }
+  const order = {
+    id: "TOP-" + Math.random().toString(36).substr(2,6).toUpperCase(),
+    name: `${amount} Diamonds Top Up`,
+    price: "Custom",
+    uid, phone: "-",
+    status: "pending",
+    time: new Date().toLocaleString("bn-BD")
+  };
+  state.orders.unshift(order);
+  saveState();
+  renderOrders();
+  updateStats();
+  showToast(`✅ Top Up request sent! ${amount} 💎 → UID: ${uid}`);
+  document.getElementById("topup-uid").value = "";
+  document.getElementById("topup-amount").value = "";
+}
+
+// ---- ORDERS ----
+function renderOrders() {
+  const list = document.getElementById("orders-list");
+  if (state.orders.length === 0) {
+    list.innerHTML = `<div style="text-align:center;color:var(--text2);padding:50px;">
+      <i class="fa fa-list-alt" style="font-size:40px;opacity:0.3;display:block;margin-bottom:10px;"></i>
+      No orders yet</div>`;
+    return;
+  }
+  list.innerHTML = state.orders.map(o => `
+    <div class="order-card">
+      <div class="order-info">
+        <div class="order-id">${o.id} · ${o.time}</div>
+        <div class="order-name">${o.name}</div>
+        <div class="order-uid">UID: ${o.uid} | 📞 ${o.phone} | 💰 ${o.price}</div>
+      </div>
+      <div>
+        <span class="order-status status-${o.status}">${o.status === "pending" ? "⏳ Pending" : "✅ Done"}</span>
+        <button onclick="completeOrder('${o.id}')" style="display:block;margin-top:6px;background:none;
+          border:1px solid var(--success);color:var(--success);padding:4px 10px;border-radius:6px;cursor:pointer;font-size:11px;">
+          Mark Done
+        </button>
+      </div>
+    </div>
+  `).join("");
+}
+
+function completeOrder(id) {
+  const order = state.orders.find(o => o.id === id);
+  if (order) { order.status = "completed"; saveState(); renderOrders(); showToast("✅ Order marked as completed!"); }
+}
+
+function clearOrders() {
+  if (confirm("Clear all orders?")) {
+    state.orders = [];
+    saveState();
+    renderOrders();
+    updateStats();
+    showToast("🗑️ All orders cleared!");
+  }
+}
+
+// ---- SETTINGS ----
+function loadSettingsForm() {
+  document.getElementById("set-panel-name").value = state.panelName;
+  document.getElementById("set-logo-url").value = state.logoURL;
+  document.getElementById("set-subtitle").value = state.subtitle;
+  document.getElementById("set-username").value = state.username;
+  document.getElementById("set-diamonds").value = state.diamonds;
+  document.getElementById("set-notice").value = state.notice;
+  document.getElementById("set-primary-color").value = state.primaryColor;
+  document.getElementById("set-secondary-color").value = state.secondaryColor;
+  document.getElementById("set-rank").value = state.rank;
+  livePreview();
+}
+
+function livePreview() {
+  const url = document.getElementById("set-logo-url").value;
+  const preview = document.getElementById("logo-preview-img");
+  if (url) { preview.src = url; preview.style.display = "block"; }
+  else { preview.style.display = "none"; }
+}
+
+function uploadLogo() {
+  const file = document.getElementById("logo-upload").files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = (e) => {
+    state.logoURL = e.target.result;
+    document.getElementById("set-logo-url").value = "";
+    document.getElementById("logo-preview-img").src = e.target.result;
+    document.getElementById("logo-preview-img").style.display = "block";
+    applyLogo();
+    showToast("✅ Logo uploaded!");
+  };
+  reader.readAsDataURL(file);
+}
+
+function saveSettings() {
+  state.panelName = document.getElementById("set-panel-name").value.trim() || "FF PANEL STORE";
+  const logoUrl = document.getElementById("set-logo-url").value.trim();
+  if (logoUrl) state.logoURL = logoUrl;
+  state.subtitle = document.getElementById("set-subtitle").value.trim();
+  saveState();
+  applyLogo();
+  updateLoginUI();
+  document.getElementById("banner-name").textContent = state.panelName;
+  document.getElementById("notice-text").textContent = state.notice;
+  showToast("✅ Branding saved!");
+}
+
+function saveAccountSettings() {
+  const user = document.getElementById("set-username").value.trim();
+  const pass = document.getElementById("set-password").value;
+  const diamonds = parseInt(document.getElementById("set-diamonds").value) || 0;
+  const rank = document.getElementById("set-rank").value;
+  if (user) state.username = user;
+  if (pass) state.password = pass;
+  state.diamonds = diamonds;
+  state.rank = rank;
+  saveState();
+  document.getElementById("topbar-username").textContent = state.username;
+  updateStats();
+  showToast("✅ Account settings saved!");
+}
+
+function saveNotice() {
+  state.notice = document.getElementById("set-notice").value.trim();
+  document.getElementById("notice-text").textContent = state.notice;
+  saveState();
+  showToast("✅ Notice updated!");
+}
+
+function applyThemeColor() {
+  const p = document.getElementById("set-primary-color").value;
+  const s = document.getElementById("set-secondary-color").value;
+  document.documentElement.style.setProperty("--primary", p);
+  document.documentElement.style.setProperty("--secondary", s);
+  state.primaryColor = p;
+  state.secondaryColor = s;
+}
+
+function saveTheme() {
+  applyThemeColor();
+  const bg = document.getElementById("set-bg").value;
+  document.body.className = "";
+  if (bg !== "dark") document.body.classList.add("bg-" + bg);
+  saveState();
+  showToast("✅ Theme saved!");
+}
+
+function applyBg() {
+  const bg = document.getElementById("set-bg").value;
+  document.body.className = "";
+  if (bg !== "dark") documen
